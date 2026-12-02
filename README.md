@@ -23,6 +23,7 @@ Source code contoh dan latihan untuk mata kuliah **Pengembangan Aplikasi Bergera
 | 16 | Aplikasi Multi-Screen dan Pola Navigasi | Proyek Android Studio |
 | 17 | Kotlin Coroutines and Asynchronous Programming | Proyek Android Studio |
 | 18 | REST APIs, JSON, and Retrofit | Proyek Android Studio |
+| 20 | Local Storage with Room | Proyek Android Studio |
 
 Setiap modul berada di folder `modul-<nomor>-<judul>/` dan berdiri sendiri. Akhiran `s` menandai versi ringkas dari modul bernomor sama.
 
