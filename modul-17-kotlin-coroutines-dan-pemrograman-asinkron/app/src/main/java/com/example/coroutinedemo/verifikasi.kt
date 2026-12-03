@@ -17,7 +17,7 @@ import kotlin.system.measureTimeMillis
 import kotlin.system.exitProcess
 
 /**
- * Verifikasi modul 17 — dijalankan lewat `./jalankan.sh 17 perilaku`, atau dengan kotlinc: kompilasi
+ * Verifikasi modul 17 — dijalankan lewat `./run.sh 17 perilaku`, atau dengan kotlinc: kompilasi
  * verifikasi.kt bersama AturanPemrosesan.kt, data/Task.kt, data/TaskRepository.kt, dan
  * ui/main/TasksUiState.kt, lalu jalankan jar-nya (lihat README modul).
  *

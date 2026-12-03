@@ -17,7 +17,7 @@ import com.example.minicampus.viewmodel.CourseViewModel
  * sehingga Tabel 4 dan Tabel 5 modul dapat diperiksa.
  *
  *   kotlinc berkas... -include-runtime -d verifikasi.jar && java -jar verifikasi.jar
- *   (dari root repositori: ./jalankan.sh 16 perilaku)
+ *   (dari root repositori: ./run.sh 16 perilaku)
  */
 
 // ---------------------------------------------------------------------------

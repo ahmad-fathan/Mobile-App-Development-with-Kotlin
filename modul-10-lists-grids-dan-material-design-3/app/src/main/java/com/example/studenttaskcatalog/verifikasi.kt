@@ -26,7 +26,7 @@ package com.example.studenttaskcatalog
  *   kotlinc app/src/main/java/com/example/studenttaskcatalog/verifikasi.kt \
  *       -include-runtime -d verifikasi.jar && java -jar verifikasi.jar
  *
- * (atau dari root repositori: `./jalankan.sh 10 perilaku`). Fungsi yang sama dicetak ulang
+ * (atau dari root repositori: `./run.sh 10 perilaku`). Fungsi yang sama dicetak ulang
  * dari dalam aplikasi oleh `jawabanLatihan6VerifikasiSemua()` pada latihan/latihan-akhir.kt,
  * yang juga memeriksa data contoh yang sesungguhnya (`sampleTasks`).
  */

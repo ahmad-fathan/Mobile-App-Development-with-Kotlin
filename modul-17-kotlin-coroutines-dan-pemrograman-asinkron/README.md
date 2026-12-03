@@ -48,8 +48,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 Dari root repositori:
 
 ```bash
-./jalankan.sh 17             # build APK
-./jalankan.sh 17 perilaku    # verifikasi tanpa emulator
+./run.sh 17             # build APK
+./run.sh 17 perilaku    # verifikasi tanpa emulator
 ```
 
 Untuk mencoba layar bab, ganti `TasksScreen()` di `MainActivity` dengan salah satu dari
@@ -62,7 +62,7 @@ Untuk mencoba layar bab, ganti `TasksScreen()` di `MainActivity` dengan salah sa
 | Jalur | Perintah | Hasil terverifikasi |
 | --- | --- | --- |
 | Kompilasi + lint | `./gradlew clean compileDebugKotlin lintDebug assembleDebug` | BUILD SUCCESSFUL, 0 error |
-| Aturan tanpa emulator | `./jalankan.sh 17 perilaku` | **28/28 lulus** |
+| Aturan tanpa emulator | `./run.sh 17 perilaku` | **28/28 lulus** |
 | Perilaku di emulator | `python3 _alat-uji/probe-modul17.py` | **17/17 lulus**, 0 FATAL di logcat |
 | Layar bab di emulator | `_alat-uji/smoke-bab-modul17.sh` | **8/8 layar** render, 0 FATAL |
 

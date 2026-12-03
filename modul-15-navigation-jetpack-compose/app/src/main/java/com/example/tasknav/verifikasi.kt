@@ -9,7 +9,7 @@ package com.example.tasknav
  *
  *   kotlinc verifikasi.kt -include-runtime -d verifikasi.jar && java -jar verifikasi.jar
  *
- * dari root repositori: `./jalankan.sh 15 perilaku`.
+ * dari root repositori: `./run.sh 15 perilaku`.
  *
  * Inti yang diuji: urutan entri back stack (push/pop), efek `popUpTo` + `inclusive` +
  * `launchSingleTop`, dan aturan "kirim ID, bukan objek".

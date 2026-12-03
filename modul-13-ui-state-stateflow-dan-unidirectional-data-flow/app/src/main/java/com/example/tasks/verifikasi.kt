@@ -14,7 +14,7 @@ package com.example.tasks
  *
  *   kotlinc verifikasi.kt Task.kt TasksUiState.kt -include-runtime -d verifikasi.jar
  *
- * atau dari root repositori: `./jalankan.sh 13 perilaku`.
+ * atau dari root repositori: `./run.sh 13 perilaku`.
  */
 
 // ---------------------------------------------------------------------------

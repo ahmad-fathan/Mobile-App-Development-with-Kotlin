@@ -45,7 +45,7 @@ dependencies {
  * Pemeriksaan perilaku tanpa emulator: menjalankan `main()` pada `verifikasi.kt`.
  * Classpath diambil dari build debug, sehingga Gson, OkHttp, dan Retrofit tersedia.
  *
- *   ./gradlew verifikasi          # atau: ./jalankan.sh 18 perilaku
+ *   ./gradlew verifikasi          # atau: ./run.sh 18 perilaku
  */
 tasks.register<JavaExec>("verifikasi") {
     group = "verification"

@@ -71,8 +71,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 Dari root repositori:
 
 ```bash
-./jalankan.sh 15             # build APK
-./jalankan.sh 15 perilaku    # verifikasi tanpa emulator
+./run.sh 15             # build APK
+./run.sh 15 perilaku    # verifikasi tanpa emulator
 ```
 
 Untuk mencoba layar bab, ganti `AppNavHost()` di `MainActivity` dengan salah satu dari
@@ -91,7 +91,7 @@ AppNavHost(startDestination = Welcome)
 | --- | --- | --- |
 | Kompilasi + APK | `./gradlew assembleDebug` | BUILD SUCCESSFUL, 0 error, 0 warning Kotlin |
 | Lint | `./gradlew lintDebug` | 0 error (warning hanya versi tooling/dependensi lebih baru) |
-| Aturan tanpa emulator | `./jalankan.sh 15 perilaku` | **39/39 lulus** |
+| Aturan tanpa emulator | `./run.sh 15 perilaku` | **39/39 lulus** |
 | Perilaku di emulator | `python3 _alat-uji/probe-modul15.py` | **18/18 lulus**, 0 FATAL di logcat |
 
 Yang diperiksa `verifikasi.kt` (Kotlin stdlib saja, tanpa Compose maupun Android):

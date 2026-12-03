@@ -14,7 +14,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.io.IOException
 
 /**
- * Verifikasi modul 18 — dijalankan lewat `./jalankan.sh 18 perilaku`, atau dengan kotlinc:
+ * Verifikasi modul 18 — dijalankan lewat `./run.sh 18 perilaku`, atau dengan kotlinc:
  * kompilasi berkas ini bersama api/Todo.kt, api/Post.kt, api/TodoApiService.kt,
  * api/RetrofitClient.kt, ui/TodoUiState.kt, dan AturanApi.kt, lalu jalankan jar-nya.
  *

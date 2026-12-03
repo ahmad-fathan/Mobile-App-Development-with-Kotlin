@@ -8,7 +8,7 @@ import java.io.IOException
  * Aturan pemrosesan murni yang dipakai bersama oleh TasksViewModel, latihan, dan verifikasi.kt.
  *
  * Semua fungsi di sini bebas Android dan bebas coroutine, sehingga dapat diuji tanpa emulator
- * (`./jalankan.sh 17 perilaku`). Karena ViewModel memakai fungsi yang sama, hasil uji tidak
+ * (`./run.sh 17 perilaku`). Karena ViewModel memakai fungsi yang sama, hasil uji tidak
  * mungkin berbeda dari perilaku aplikasi.
  */
 

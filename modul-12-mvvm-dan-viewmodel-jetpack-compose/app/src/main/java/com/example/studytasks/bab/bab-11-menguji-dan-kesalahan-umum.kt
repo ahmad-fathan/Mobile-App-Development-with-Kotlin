@@ -31,7 +31,7 @@ import com.example.studytasks.pemeriksaanAplikasiTasks
  *
  * Verifikasi dijalankan dari terminal:
  *
- *   ./jalankan.sh 12 perilaku
+ *   ./run.sh 12 perilaku
  */
 
 @Composable
@@ -64,7 +64,7 @@ fun MengujiDanKesalahanUmumScreen(modifier: Modifier = Modifier) {
         Tabel(
             "Cara memeriksa modul ini",
             listOf(
-                "./jalankan.sh 12 perilaku" to "Menjalankan verifikasi.kt tanpa emulator",
+                "./run.sh 12 perilaku" to "Menjalankan verifikasi.kt tanpa emulator",
                 "Isi verifikasi" to "Aturan data layer, MVVM, dan matriks ketahanan state (Tabel 2–9)",
                 "Lulus" to "76 pemeriksaan, dijalankan dari terminal — bukan dari layar ini"
             )

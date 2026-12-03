@@ -17,7 +17,7 @@ import kotlin.math.pow
  *   kotlinc app/src/main/java/com/example/campuscoursebrowser/verifikasi.kt \
  *       -include-runtime -d verifikasi.jar && java -jar verifikasi.jar
  *
- * atau dari root repositori: `./jalankan.sh 11 perilaku`.
+ * atau dari root repositori: `./run.sh 11 perilaku`.
  */
 
 // ---------------------------------------------------------------------------

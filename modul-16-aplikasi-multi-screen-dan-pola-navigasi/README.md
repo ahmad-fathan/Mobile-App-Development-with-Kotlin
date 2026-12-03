@@ -69,8 +69,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 Dari root repositori:
 
 ```bash
-./jalankan.sh 16             # build APK
-./jalankan.sh 16 perilaku    # 40 pemeriksaan tanpa emulator (./gradlew verifikasi)
+./run.sh 16             # build APK
+./run.sh 16 perilaku    # 40 pemeriksaan tanpa emulator (./gradlew verifikasi)
 ```
 
 ## Verifikasi
@@ -79,7 +79,7 @@ Dari root repositori:
 | --- | --- | --- |
 | Kompilasi + APK | `./gradlew clean assembleDebug` | BUILD SUCCESSFUL, 0 error, 0 warning Kotlin |
 | Lint | `./gradlew lintDebug` | 0 error (warning hanya versi tooling/dependensi lebih baru) |
-| Aturan tanpa emulator | `./jalankan.sh 16 perilaku` | **40/40 lulus** |
+| Aturan tanpa emulator | `./run.sh 16 perilaku` | **40/40 lulus** |
 | Perilaku di emulator | `python3 probe-modul16.py` | **19/19 lulus**, 0 FATAL di logcat |
 
 Yang diperiksa `verifikasi.kt` (memakai kode aplikasi yang sebenarnya — `CourseViewModel` dan

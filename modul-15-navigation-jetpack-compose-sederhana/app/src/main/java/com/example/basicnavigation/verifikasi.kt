@@ -8,7 +8,7 @@ package com.example.basicnavigation
  *
  *   kotlinc verifikasi.kt -include-runtime -d verifikasi.jar && java -jar verifikasi.jar
  *
- * dari root repo: `./jalankan.sh 01 perilaku` (modul 01 = modul 15, lihat README).
+ * dari root repo: `./run.sh 15s perilaku` (versi sederhana modul 15, lihat README).
  *
  * Layar bab dan layar aplikasi MENGIMPOR model di berkas ini, jadi yang diuji benar-benar aturan
  * yang dipakai aplikasi.

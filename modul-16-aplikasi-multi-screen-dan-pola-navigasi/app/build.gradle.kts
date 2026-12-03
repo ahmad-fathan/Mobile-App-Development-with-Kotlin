@@ -47,7 +47,7 @@ dependencies {
  * (Tabel 4 dan Tabel 5 modul). Classpath diambil dari build debug, sehingga androidx,
  * kotlinx-serialization, dan coroutines tersedia tanpa konfigurasi tambahan.
  *
- *   ./gradlew verifikasi          # atau: ./jalankan.sh 16 perilaku
+ *   ./gradlew verifikasi          # atau: ./run.sh 16 perilaku
  */
 tasks.register<JavaExec>("verifikasi") {
     group = "verification"

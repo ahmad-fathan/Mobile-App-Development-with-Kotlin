@@ -33,8 +33,8 @@ Setiap modul berada di folder `modul-<nomor>-<judul>/` dan berdiri sendiri. Akhi
 **Modul konsol (02–05)** — dari root repositori:
 
 ```bash
-./jalankan.sh 03              # jalankan contoh
-./jalankan.sh 03 verifikasi   # pemeriksaan otomatis
+./run.sh 03              # jalankan contoh
+./run.sh 03 verifikasi   # pemeriksaan otomatis
 ```
 
 **Modul Android (06 ke atas)** — buka **folder modul** (bukan root) di Android Studio, tunggu Gradle sync, lalu Run. Dari terminal:
@@ -48,11 +48,11 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 Modul 09 ke atas menyertakan `verifikasi.kt` yang bisa dijalankan tanpa emulator:
 
 ```bash
-./jalankan.sh 12 perilaku
-./jalankan.sh 15s perilaku     # modul 15 versi sederhana
-./jalankan.sh 16 perilaku
-./jalankan.sh 17 perilaku      # coroutine: 28 pemeriksaan
-./jalankan.sh 18 perilaku      # REST/JSON/Retrofit: 42 pemeriksaan
+./run.sh 12 perilaku
+./run.sh 15s perilaku     # modul 15 versi sederhana
+./run.sh 16 perilaku
+./run.sh 17 perilaku      # coroutine: 28 pemeriksaan
+./run.sh 18 perilaku      # REST/JSON/Retrofit: 42 pemeriksaan
 ```
 
 ## Penggunaan

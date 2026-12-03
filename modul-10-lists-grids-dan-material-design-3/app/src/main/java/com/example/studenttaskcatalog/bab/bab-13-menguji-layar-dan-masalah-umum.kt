@@ -26,7 +26,7 @@ package com.example.studenttaskcatalog.bab
  * Bagian 14 (Tabel 6) merangkum masalah yang paling sering muncul saat membangun list dan
  * grid, beserta penyebab dan perbaikannya. Perhitungan jumlah kolom pada pemeriksaan T5
  * dihitung oleh fungsi murni pada `verifikasi.kt`, sehingga hasilnya dapat diperiksa tanpa
- * emulator lewat `./jalankan.sh 10 perilaku`.
+ * emulator lewat `./run.sh 10 perilaku`.
  */
 
 /**

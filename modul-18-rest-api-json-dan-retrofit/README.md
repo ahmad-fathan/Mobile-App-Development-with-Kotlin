@@ -70,9 +70,9 @@ retrofit-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref 
 ## Menjalankan
 
 ```bash
-./jalankan.sh 18                # build APK debug
-./jalankan.sh 18 instalDebug    # pasang ke emulator/perangkat
-./jalankan.sh 18 perilaku       # 42 pemeriksaan tanpa emulator
+./run.sh 18                # build APK debug
+./run.sh 18 installDebug    # pasang ke emulator/perangkat
+./run.sh 18 perilaku       # 42 pemeriksaan tanpa emulator
 
 cd modul-18-rest-api-json-dan-retrofit
 ./gradlew verifikasi            # jalur yang sama lewat Gradle

@@ -51,8 +51,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 Dari root repositori:
 
 ```bash
-./jalankan.sh 13             # build APK
-./jalankan.sh 13 perilaku    # verifikasi tanpa emulator
+./run.sh 13             # build APK
+./run.sh 13 perilaku    # verifikasi tanpa emulator
 ```
 
 Untuk mencoba layar bab, ganti `TasksRoute()` di `MainActivity` dengan salah satu dari
@@ -64,7 +64,7 @@ Untuk mencoba layar bab, ganti `TasksRoute()` di `MainActivity` dengan salah sat
 | Jalur | Perintah | Hasil terverifikasi |
 | --- | --- | --- |
 | Kompilasi + lint | `./gradlew clean compileDebugKotlin lintDebug assembleDebug` | BUILD SUCCESSFUL, 0 error, 0 warning kompilasi |
-| Aturan tanpa emulator | `./jalankan.sh 13 perilaku` | **64/64 lulus** |
+| Aturan tanpa emulator | `./run.sh 13 perilaku` | **64/64 lulus** |
 | Perilaku di emulator | `python3 _alat-uji/probe-modul13.py` | **21/21 lulus**, 0 FATAL di logcat |
 
 Yang diperiksa `verifikasi.kt` (Kotlin stdlib saja, tanpa Android):

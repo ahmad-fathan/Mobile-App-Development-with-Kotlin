@@ -47,8 +47,8 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 Dari root repositori:
 
 ```bash
-./jalankan.sh 12             # build APK
-./jalankan.sh 12 perilaku    # verifikasi tanpa emulator
+./run.sh 12             # build APK
+./run.sh 12 perilaku    # verifikasi tanpa emulator
 ```
 
 ## Verifikasi
@@ -56,7 +56,7 @@ Dari root repositori:
 | Jalur | Perintah | Hasil terverifikasi |
 | --- | --- | --- |
 | Kompilasi + lint | `./gradlew clean compileDebugKotlin lintDebug assembleDebug` | BUILD SUCCESSFUL, 0 error, 0 warning kompilasi; lint 0 error (14 warning tooling template: versi lebih baru, `colors.xml` bawaan, `backup_rules.xml`) |
-| Aturan tanpa emulator | `./jalankan.sh 12 perilaku` | **76/76 lulus** |
+| Aturan tanpa emulator | `./run.sh 12 perilaku` | **76/76 lulus** |
 | Perilaku di emulator | `python3 _alat-uji/probe-modul12.py` | **12/12 lulus**, 0 FATAL di logcat |
 
 Yang diperiksa `verifikasi.kt` (Kotlin stdlib saja, tanpa Android):

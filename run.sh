@@ -1,21 +1,21 @@
 #!/bin/bash
 # Menjalankan satu modul.
 #
-#   ./jalankan.sh              # menu contoh modul 02 (interaktif)
-#   ./jalankan.sh 03           # menu contoh modul 03
-#   ./jalankan.sh 03 verifikasi  # pemeriksaan otomatis modul 03
-#   ./jalankan.sh 06           # build APK modul Android (modul 06 ke atas)
-#   ./jalankan.sh 06 installDebug  # pasang APK ke emulator/perangkat
-#   ./jalankan.sh 09 perilaku     # periksa perilaku tanpa emulator (verifikasi.kt)
-#   ./jalankan.sh 10 perilaku     # periksa aturan list/grid modul 10 tanpa emulator
-#   ./jalankan.sh 11 perilaku     # periksa aturan desain + layout adaptif modul 11
-#   ./jalankan.sh 12 perilaku     # periksa aturan data layer + MVVM modul 12
-#   ./jalankan.sh 13 perilaku     # periksa aturan UI state + StateFlow + UDF modul 13
-#   ./jalankan.sh 15 perilaku     # periksa aturan navigation + back stack modul 15
-#   ./jalankan.sh 15s perilaku    # modul 15 versi sederhana (folder *-sederhana)
-#   ./jalankan.sh 16 perilaku     # periksa aturan multi-screen + back stack modul 16
-#   ./jalankan.sh 17 perilaku     # periksa aturan coroutine (sekuensial vs konkuren) modul 17
-#   ./jalankan.sh 18 perilaku     # periksa aturan REST API, JSON, dan Retrofit modul 18
+#   ./run.sh              # menu contoh modul 02 (interaktif)
+#   ./run.sh 03           # menu contoh modul 03
+#   ./run.sh 03 verifikasi  # pemeriksaan otomatis modul 03
+#   ./run.sh 06           # build APK modul Android (modul 06 ke atas)
+#   ./run.sh 06 installDebug  # pasang APK ke emulator/perangkat
+#   ./run.sh 09 perilaku     # periksa perilaku tanpa emulator (verifikasi.kt)
+#   ./run.sh 10 perilaku     # periksa aturan list/grid modul 10 tanpa emulator
+#   ./run.sh 11 perilaku     # periksa aturan desain + layout adaptif modul 11
+#   ./run.sh 12 perilaku     # periksa aturan data layer + MVVM modul 12
+#   ./run.sh 13 perilaku     # periksa aturan UI state + StateFlow + UDF modul 13
+#   ./run.sh 15 perilaku     # periksa aturan navigation + back stack modul 15
+#   ./run.sh 15s perilaku    # modul 15 versi sederhana (folder *-sederhana)
+#   ./run.sh 16 perilaku     # periksa aturan multi-screen + back stack modul 16
+#   ./run.sh 17 perilaku     # periksa aturan coroutine (sekuensial vs konkuren) modul 17
+#   ./run.sh 18 perilaku     # periksa aturan REST API, JSON, dan Retrofit modul 18
 #
 # Modul konsol (02–05) memakai Kotlin compiler bawaan Android Studio bila ada,
 # sehingga tidak perlu memasang kotlinc terpisah. Modul Android (punya gradlew)
@@ -29,7 +29,7 @@ PERINTAH="${2:-}"
 # --- cari folder modul ------------------------------------------------------
 # Suffix "s" = versi sederhana dari modul bernomor sama (mis. 15s ->
 # modul-15-*-sederhana). Tanpa suffix, pola lama tetap dipakai sehingga
-# `./jalankan.sh 15` selalu menunjuk modul versi lengkap.
+# `./run.sh 15` selalu menunjuk modul versi lengkap.
 FOLDER=""
 for kandidat in modul-"${MODUL%s}"-*; do
     if [ -d "$kandidat" ]; then
@@ -124,7 +124,7 @@ if [ -x "$FOLDER/gradlew" ]; then
         ./gradlew assembleDebug
         echo
         echo "APK: $FOLDER/app/build/outputs/apk/debug/app-debug.apk"
-        echo "Pasang ke emulator/perangkat: ./jalankan.sh $MODUL installDebug"
+        echo "Pasang ke emulator/perangkat: ./run.sh $MODUL installDebug"
     fi
     exit $?
 fi

@@ -107,7 +107,7 @@ fun KesalahanUmumScreen(modifier: Modifier = Modifier) {
         )
 
         Text(
-            "Verifikasi modul ini: ./jalankan.sh 13 perilaku — 58 pemeriksaan aturan state, " +
+            "Verifikasi modul ini: ./run.sh 13 perilaku — 58 pemeriksaan aturan state, " +
                 "StateFlow, dan UDF, dijalankan dari terminal.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant

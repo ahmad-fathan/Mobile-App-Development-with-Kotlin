@@ -23,7 +23,7 @@ package com.example.studytasks
  *       app/src/main/java/com/example/studytasks/TasksUiState.kt \
  *       -include-runtime -d verifikasi.jar && java -jar verifikasi.jar
  *
- * atau dari root repositori: `./jalankan.sh 12 perilaku`.
+ * atau dari root repositori: `./run.sh 12 perilaku`.
  */
 
 // ---------------------------------------------------------------------------
