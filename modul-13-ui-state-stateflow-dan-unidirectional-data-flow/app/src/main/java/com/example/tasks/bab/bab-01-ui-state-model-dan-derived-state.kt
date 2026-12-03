@@ -20,7 +20,7 @@ import com.example.tasks.TasksUiState
 import com.example.tasks.Tabel
 import com.example.tasks.butirStateEvent
 import com.example.tasks.judulTersimpan
-import com.example.tasks.keputusanPemilik
+import com.example.tasks.keputusanKepemilikan
 
 /**
  * Bab 1 — Apa Itu UI State, Model, Nilai Turunan, dan Update Immutable
@@ -97,7 +97,7 @@ fun UiStateScreen(modifier: Modifier = Modifier) {
 
         Tabel(
             "Siapa pemilik nilai ini?",
-            keputusanPemilik.map { "${it.nilai}" to "${it.pemilik} — ${it.alasan}" }
+            keputusanKepemilikan.map { "${it.nilai}" to "${it.pemilik} — ${it.alasan}" }
         )
         Text(
             "StateFlow tidak menggantikan semua pemakaian remember/rememberSaveable. Pilih pemilik " +

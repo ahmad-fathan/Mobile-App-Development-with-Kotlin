@@ -30,7 +30,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.studytasks.InMemoryTaskRepository
 import com.example.studytasks.JudulBab
-import com.example.studytasks.PemilikState
+import com.example.studytasks.PemilikNilai
 import com.example.studytasks.StudyTask
 import com.example.studytasks.Tabel
 import com.example.studytasks.KodeBlok
@@ -66,7 +66,7 @@ import kotlinx.coroutines.flow.update
 data class JawabanTanggungJawab(
     val nomor: Int,
     val butir: String,
-    val pemilik: PemilikState,
+    val pemilik: PemilikNilai,
     val alasan: String
 )
 
@@ -74,49 +74,49 @@ val jawabanLatihan1: List<JawabanTanggungJawab> = listOf(
     JawabanTanggungJawab(
         1,
         "Menggambar checkbox untuk sebuah tugas.",
-        PemilikState.UI_LOKAL,
+        PemilikNilai.UI_LOKAL,
         "Checkbox adalah tampilan; yang disimpan hanyalah nilai checked yang datang dari state."
     ),
     JawabanTanggungJawab(
         2,
         "Memeriksa bahwa judul yang dikirim tidak kosong.",
-        PemilikState.VIEWMODEL,
+        PemilikNilai.VIEWMODEL,
         "Aturan ini menghasilkan pesan pada layar dan harus terjadi sebelum repository dipanggil."
     ),
     JawabanTanggungJawab(
         3,
         "Membuat ID untuk tugas baru.",
-        PemilikState.REPOSITORY,
+        PemilikNilai.REPOSITORY,
         "ID adalah identitas data; repository yang memiliki daftar tugas dan urutan ID-nya."
     ),
     JawabanTanggungJawab(
         4,
         "Mengingat sejauh mana pengguna sudah melakukan scroll pada daftar.",
-        PemilikState.STATE_HOLDER_UI,
+        PemilikNilai.STATE_HOLDER_UI,
         "Posisi scroll adalah detail UI; rememberLazyListState menyimpannya tanpa ViewModel."
     ),
     JawabanTanggungJawab(
         5,
         "Menampilkan teks \"Enter a task title.\"",
-        PemilikState.UI_LOKAL,
+        PemilikNilai.UI_LOKAL,
         "Teks itu digambar layar dari errorMessage; isi pesannya ditentukan ViewModel."
     ),
     JawabanTanggungJawab(
         6,
         "Menyimpan tugas yang sudah selesai setelah ponsel dinyalakan ulang.",
-        PemilikState.PENYIMPANAN_PERMANEN,
+        PemilikNilai.PENYIMPANAN_PERMANEN,
         "Hanya penyimpanan permanen yang bertahan setelah process death; diakses lewat repository."
     ),
     JawabanTanggungJawab(
         7,
         "Mengingat apakah card tugas sedang terbuka untuk menampilkan detail.",
-        PemilikState.UI_LOKAL,
+        PemilikNilai.UI_LOKAL,
         "Status buka-tutup sementara milik UI; rememberSaveable cukup dan tidak mengotori ViewModel."
     ),
     JawabanTanggungJawab(
         8,
         "Mengosongkan text field setelah tugas ditambahkan.",
-        PemilikState.VIEWMODEL,
+        PemilikNilai.VIEWMODEL,
         "ViewModel yang menerbitkan draft = \"\" setelah repository menambahkan tugas."
     )
 )

@@ -97,7 +97,7 @@ fun Latihan1NoteEditor(modifier: Modifier = Modifier) {
  * Perbaikan: hanya bio yang menjadi state; count dan isTooLong dihitung dari bio.
  */
 @Composable
-fun Latihan2DerivedYangDiperbaiki(modifier: Modifier = Modifier) {
+fun Latihan2DerivedStateDiperbaiki(modifier: Modifier = Modifier) {
     var bio by rememberSaveable { mutableStateOf("") }
 
     val count = bio.length              // derived value
@@ -419,7 +419,7 @@ fun Latihan1NoteEditorPreview() {
 @Preview(showBackground = true)
 @Composable
 fun Latihan2DerivedPreview() {
-    StudentProfileEditorTheme { Latihan2DerivedYangDiperbaiki() }
+    StudentProfileEditorTheme { Latihan2DerivedStateDiperbaiki() }
 }
 
 @Preview(showBackground = true)

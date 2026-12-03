@@ -107,24 +107,24 @@ val butirStateEvent: List<ButirStateEvent> = listOf(
 // 3. "Decide Who Owns Each Value"
 // ---------------------------------------------------------------------------
 
-enum class Pemilik { COMPOSABLE, VIEWMODEL, DATA_LAYER }
+enum class PemilikNilai { COMPOSABLE, VIEWMODEL, DATA_LAYER }
 
-data class KeputusanPemilik(val nilai: String, val pemilik: Pemilik, val alasan: String)
+data class KeputusanKepemilikan(val nilai: String, val pemilik: PemilikNilai, val alasan: String)
 
-val keputusanPemilik: List<KeputusanPemilik> = listOf(
-    KeputusanPemilik(
+val keputusanKepemilikan: List<KeputusanKepemilikan> = listOf(
+    KeputusanKepemilikan(
         "Dropdown yang terbuka (detail UI kecil)",
-        Pemilik.COMPOSABLE,
+        PemilikNilai.COMPOSABLE,
         "Hanya dipakai di satu tempat dan tidak dibutuhkan logika layar"
     ),
-    KeputusanPemilik(
+    KeputusanKepemilikan(
         "Daftar tugas, draf judul, filter aktif",
-        Pemilik.VIEWMODEL,
+        PemilikNilai.VIEWMODEL,
         "Dipakai logika layar dan harus bertahan saat konfigurasi dibuat ulang"
     ),
-    KeputusanPemilik(
+    KeputusanKepemilikan(
         "Tugas yang tersimpan di database",
-        Pemilik.DATA_LAYER,
+        PemilikNilai.DATA_LAYER,
         "Data aplikasi yang harus tetap ada setelah proses dimatikan"
     )
 )
@@ -392,11 +392,11 @@ private fun verifikasiPerilakuModul13(): Boolean {
     cek("state dan event sama banyak", butirStateEvent.count { it.kategori == Kategori.STATE } == 3 &&
         butirStateEvent.count { it.kategori == Kategori.EVENT } == 3)
     cek("setiap butir punya alasan", butirStateEvent.all { it.alasan.isNotBlank() })
-    cek("tiga pemilik nilai disebutkan", keputusanPemilik.map { it.pemilik }.toSet().size == 3)
+    cek("tiga pemilik nilai disebutkan", keputusanKepemilikan.map { it.pemilik }.toSet().size == 3)
     cek("draf judul dimiliki ViewModel",
-        keputusanPemilik.any { it.nilai.contains("draf") && it.pemilik == Pemilik.VIEWMODEL })
+        keputusanKepemilikan.any { it.nilai.contains("draf") && it.pemilik == PemilikNilai.VIEWMODEL })
     cek("data permanen dimiliki data layer",
-        keputusanPemilik.any { it.nilai.contains("database") && it.pemilik == Pemilik.DATA_LAYER })
+        keputusanKepemilikan.any { it.nilai.contains("database") && it.pemilik == PemilikNilai.DATA_LAYER })
     cek("Compose State dijelaskan di tabel API", peranApiState.any { it.api == "Compose State<T>" })
     cek("tiga konsep MVVM/UDF/StateFlow dijelaskan", konsepPertanyaan.size == 3)
     cek("trace interaksi punya 6 langkah", langkahTrace.size == 6)

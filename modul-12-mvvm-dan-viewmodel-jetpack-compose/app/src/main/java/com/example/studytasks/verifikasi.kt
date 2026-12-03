@@ -119,86 +119,86 @@ val tigaLifecycleTasks: List<LifecycleTiga> = listOf(
 // ---------------------------------------------------------------------------
 
 /** Nasib instance ViewModel setelah sebuah peristiwa. */
-enum class NasibViewModel { TETAP, HILANG, DIBERSIHKAN }
+enum class StatusViewModel { TETAP, HILANG, DIBERSIHKAN }
 
-data class PeristiwaViewModel(
+data class SiklusViewModel(
     val peristiwa: String,
     val dampak: String,
-    val nasib: NasibViewModel
+    val status: StatusViewModel
 )
 
-val peristiwaViewModelTasks: List<PeristiwaViewModel> = listOf(
-    PeristiwaViewModel(
+val siklusViewModelTasks: List<SiklusViewModel> = listOf(
+    SiklusViewModel(
         "Nilai yang diamati berubah",
         "ViewModel yang sama menerbitkan state baru",
-        NasibViewModel.TETAP
+        StatusViewModel.TETAP
     ),
-    PeristiwaViewModel(
+    SiklusViewModel(
         "Activity dibuat ulang karena perubahan konfigurasi",
         "ViewModel dalam scope-nya tetap dipertahankan",
-        NasibViewModel.TETAP
+        StatusViewModel.TETAP
     ),
-    PeristiwaViewModel(
+    SiklusViewModel(
         "Sistem mematikan proses aplikasi",
         "Instance ViewModel hilang",
-        NasibViewModel.HILANG
+        StatusViewModel.HILANG
     ),
-    PeristiwaViewModel(
+    SiklusViewModel(
         "Owner-nya dihapus secara permanen (misalnya Activity selesai)",
         "ViewModel dibersihkan (cleared)",
-        NasibViewModel.DIBERSIHKAN
+        StatusViewModel.DIBERSIHKAN
     )
 )
 
 /** Bagian 5.3 — hanya perubahan konfigurasi yang MEMBUAT ULANG Activity tetapi TIDAK membuang ViewModel. */
 fun viewModelBertahanSaat(peristiwa: String): Boolean =
-    peristiwaViewModelTasks
+    siklusViewModelTasks
         .firstOrNull { it.peristiwa == peristiwa }
-        ?.nasib == NasibViewModel.TETAP
+        ?.status == StatusViewModel.TETAP
 
 // ---------------------------------------------------------------------------
 // 6. Tabel 6 — pemilik yang tepat untuk setiap state (Bagian 6.1)
 // ---------------------------------------------------------------------------
 
 /** Lapisan tempat sebuah nilai state disimpan. */
-enum class PemilikState { UI_LOKAL, STATE_HOLDER_UI, VIEWMODEL, REPOSITORY, PENYIMPANAN_PERMANEN }
+enum class PemilikNilai { UI_LOKAL, STATE_HOLDER_UI, VIEWMODEL, REPOSITORY, PENYIMPANAN_PERMANEN }
 
 data class ContohState(
     val contoh: String,
-    val pemilik: PemilikState,
+    val pemilik: PemilikNilai,
     val keterangan: String
 )
 
 val contohStateTasks: List<ContohState> = listOf(
     ContohState(
         "Status terbuka-tutup sementara pada sebuah card",
-        PemilikState.UI_LOKAL,
+        PemilikNilai.UI_LOKAL,
         "State UI lokal, sering kali rememberSaveable"
     ),
     ContohState(
         "Posisi scroll sebuah daftar",
-        PemilikState.STATE_HOLDER_UI,
+        PemilikNilai.STATE_HOLDER_UI,
         "State holder UI seperti rememberLazyListState"
     ),
     ContohState(
         "Draf yang dipakai untuk validasi layar",
-        PemilikState.VIEWMODEL,
+        PemilikNilai.VIEWMODEL,
         "ViewModel, dalam contoh ini"
     ),
     ContohState(
         "Data tugas yang dipakai di beberapa layar",
-        PemilikState.REPOSITORY,
+        PemilikNilai.REPOSITORY,
         "Repository"
     ),
     ContohState(
         "Tugas selesai yang tetap dibutuhkan setelah aplikasi dibuka ulang",
-        PemilikState.PENYIMPANAN_PERMANEN,
+        PemilikNilai.PENYIMPANAN_PERMANEN,
         "Penyimpanan permanen yang diakses melalui repository"
     )
 )
 
 /** Pedoman state hoisting tetap berlaku: pemilik terendah yang perlu membaca atau mengubahnya. */
-fun pemilikUntuk(contoh: String): PemilikState? =
+fun pemilikUntuk(contoh: String): PemilikNilai? =
     contohStateTasks.firstOrNull { it.contoh == contoh }?.pemilik
 
 // ---------------------------------------------------------------------------
@@ -465,7 +465,7 @@ fun verifikasiPerilakuStudyTasks(): List<String> {
         tigaLifecycleTasks.first { it.nama == "Composition" }.penjelasan.contains("recomposition"))
 
     // Tabel 5 — dampak peristiwa.
-    cek("T5 empat peristiwa", peristiwaViewModelTasks.size == 4)
+    cek("T5 empat peristiwa", siklusViewModelTasks.size == 4)
     cek("T5 nilai berubah: ViewModel tetap",
         viewModelBertahanSaat("Nilai yang diamati berubah"))
     cek("T5 perubahan konfigurasi: ViewModel tetap",
@@ -473,22 +473,22 @@ fun verifikasiPerilakuStudyTasks(): List<String> {
     cek("T5 process death: ViewModel hilang",
         !viewModelBertahanSaat("Sistem mematikan proses aplikasi"))
     cek("T5 owner dihapus: ViewModel dibersihkan",
-        peristiwaViewModelTasks.last().nasib == NasibViewModel.DIBERSIHKAN)
+        siklusViewModelTasks.last().status == StatusViewModel.DIBERSIHKAN)
     cek("T5 peristiwa tak dikenal tidak dianggap bertahan", !viewModelBertahanSaat("Peristiwa lain"))
 
     // Tabel 6 — pemilik state.
     cek("T6 lima contoh", contohStateTasks.size == 5)
     cek("T6 draf validasi milik ViewModel",
-        pemilikUntuk("Draf yang dipakai untuk validasi layar") == PemilikState.VIEWMODEL)
+        pemilikUntuk("Draf yang dipakai untuk validasi layar") == PemilikNilai.VIEWMODEL)
     cek("T6 posisi scroll milik state holder UI",
-        pemilikUntuk("Posisi scroll sebuah daftar") == PemilikState.STATE_HOLDER_UI)
+        pemilikUntuk("Posisi scroll sebuah daftar") == PemilikNilai.STATE_HOLDER_UI)
     cek("T6 data lintas layar milik repository",
-        pemilikUntuk("Data tugas yang dipakai di beberapa layar") == PemilikState.REPOSITORY)
+        pemilikUntuk("Data tugas yang dipakai di beberapa layar") == PemilikNilai.REPOSITORY)
     cek("T6 data awet milik penyimpanan permanen",
         pemilikUntuk("Tugas selesai yang tetap dibutuhkan setelah aplikasi dibuka ulang") ==
-            PemilikState.PENYIMPANAN_PERMANEN)
+            PemilikNilai.PENYIMPANAN_PERMANEN)
     cek("T6 card terbuka-tutup milik state UI lokal",
-        pemilikUntuk("Status terbuka-tutup sementara pada sebuah card") == PemilikState.UI_LOKAL)
+        pemilikUntuk("Status terbuka-tutup sementara pada sebuah card") == PemilikNilai.UI_LOKAL)
 
     // Tabel 7 — matriks ketahanan, 4 mekanisme x 3 peristiwa.
     cek("T7 empat mekanisme", ketahananNilaiTasks.size == 4)

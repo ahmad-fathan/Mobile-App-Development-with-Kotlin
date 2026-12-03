@@ -72,7 +72,7 @@ const val USER_STORY_LATIHAN =
         "dapat memutuskan laboratorium mana yang sesuai untuk praktikum saya."
 
 /** Satu requirement latihan: keputusan UI dan cara memeriksanya (format Tabel 2 modul). */
-data class RequirementLatihan(val keputusanUi: String, val caraMemeriksa: String)
+data class RequirementLatihan(val keputusanAntarmuka: String, val caraVerifikasi: String)
 
 /**
  * Dua requirement, salah satunya wajib berkaitan dengan perubahan ukuran jendela.
@@ -80,28 +80,28 @@ data class RequirementLatihan(val keputusanUi: String, val caraMemeriksa: String
  */
 val duaRequirementLatihan: List<RequirementLatihan> = listOf(
     RequirementLatihan(
-        keputusanUi = "Letakkan nama laboratorium dengan titleLarge sebelum lokasi dan fasilitas " +
+        keputusanAntarmuka = "Letakkan nama laboratorium dengan titleLarge sebelum lokasi dan fasilitas " +
             "yang memakai bodyMedium",
-        caraMemeriksa = "Minta teman menemukan laboratorium yang disebut namanya dalam lima detik"
+        caraVerifikasi = "Minta teman menemukan laboratorium yang disebut namanya dalam lima detik"
     ),
     RequirementLatihan(
-        keputusanUi = "Simpan id laboratorium terpilih di atas percabangan layout, dan tampilkan " +
+        keputusanAntarmuka = "Simpan id laboratorium terpilih di atas percabangan layout, dan tampilkan " +
             "panel daftar serta panel detail bersamaan pada lebar ≥ 840 dp dan tinggi ≥ 480 dp",
-        caraMemeriksa = "Pilih satu laboratorium, putar jendela ke landscape dan kembali, " +
+        caraVerifikasi = "Pilih satu laboratorium, putar jendela ke landscape dan kembali, " +
             "lalu periksa laboratorium yang sama tetap terpilih"
     )
 )
 
 /** True bila setidaknya satu requirement menyangkut perubahan ukuran jendela. */
 fun adaRequirementTentangUkuranJendela(daftar: List<RequirementLatihan>): Boolean =
-    daftar.any { it.keputusanUi.contains("lebar", ignoreCase = true) }
+    daftar.any { it.keputusanAntarmuka.contains("lebar", ignoreCase = true) }
 
 // ---------------------------------------------------------------------------
 // Langkah 2 — Sketsa
 // ---------------------------------------------------------------------------
 
 /** Sketsa 1: daftar pada jendela sempit. Nomor 1, 2, 3 = urutan perhatian pada kartu. */
-val SKETSA_DAFTAR_SEMPIT: String = """
+val SketsaDAFTAR_SEMPIT: String = """
     ┌────────────────────────┐
     │ Campus Labs            │
     ├────────────────────────┤
@@ -116,7 +116,7 @@ val SKETSA_DAFTAR_SEMPIT: String = """
 """.trimIndent()
 
 /** Sketsa 2: detail pada jendela sempit, dengan jalan kembali yang eksplisit. */
-val SKETSA_DETAIL_SEMPIT: String = """
+val SketsaDETAIL_SEMPIT: String = """
     ┌────────────────────────┐
     │ ← Back to labs         │
     │ Lab Jaringan           │
@@ -127,7 +127,7 @@ val SKETSA_DETAIL_SEMPIT: String = """
 """.trimIndent()
 
 /** Sketsa 3: daftar dan detail pada jendela lebar. */
-val SKETSA_LEBAR: String = """
+val SketsaLEBAR: String = """
     ┌──────────────────────────────────────────┐
     │ Campus Labs                              │
     ├───────────────────┬──────────────────────┤
@@ -140,7 +140,7 @@ val SKETSA_LEBAR: String = """
 
 /** Tiga sketsa yang harus dikumpulkan pada Langkah 2. */
 fun semuaSketsaLengkap(): Boolean =
-    listOf(SKETSA_DAFTAR_SEMPIT, SKETSA_DETAIL_SEMPIT, SKETSA_LEBAR).all { it.isNotBlank() }
+    listOf(SketsaDAFTAR_SEMPIT, SketsaDETAIL_SEMPIT, SketsaLEBAR).all { it.isNotBlank() }
 
 // ---------------------------------------------------------------------------
 // Langkah 3 — Mengubah data dan kartu
@@ -430,8 +430,8 @@ fun ringkasanLembarJawaban(): String = buildString {
     appendLine("  $USER_STORY_LATIHAN")
     appendLine("Dua requirement:")
     duaRequirementLatihan.forEachIndexed { i, r ->
-        appendLine("  ${i + 1}. ${r.keputusanUi}")
-        appendLine("     Cara memeriksa: ${r.caraMemeriksa}")
+        appendLine("  ${i + 1}. ${r.keputusanAntarmuka}")
+        appendLine("     Cara memeriksa: ${r.caraVerifikasi}")
     }
     appendLine("Tiga pengujian:")
     tigaPengujianLatihan.forEachIndexed { i, p ->

@@ -36,9 +36,9 @@ fun TabelRequirement(daftar: List<RequirementUi> = requirementCourseBrowser) {
         daftar.forEach { baris ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(baris.kebutuhan, style = MaterialTheme.typography.titleMedium)
-                Text(baris.keputusanUi, style = MaterialTheme.typography.bodyMedium)
+                Text(baris.keputusanAntarmuka, style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    "Cara memeriksa: ${baris.caraMemeriksa}",
+                    "Cara memeriksa: ${baris.caraVerifikasi}",
                     style = MaterialTheme.typography.bodySmall
                 )
             }

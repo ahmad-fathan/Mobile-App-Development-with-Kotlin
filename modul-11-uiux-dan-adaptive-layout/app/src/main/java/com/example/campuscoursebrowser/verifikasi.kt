@@ -112,38 +112,38 @@ fun bolehMenampilkanPesanBerhasil(operasiBerhasil: Boolean): Boolean = operasiBe
 /** Satu baris Tabel 2: kebutuhan, keputusan UI, dan cara memeriksanya. */
 data class RequirementUi(
     val kebutuhan: String,
-    val keputusanUi: String,
-    val caraMemeriksa: String
+    val keputusanAntarmuka: String,
+    val caraVerifikasi: String
 )
 
 /** Tabel 2 — empat terjemahan kebutuhan menjadi keputusan UI yang dapat diperiksa. */
 val requirementCourseBrowser: List<RequirementUi> = listOf(
     RequirementUi(
         kebutuhan = "Mengenali mata kuliah dengan cepat",
-        keputusanUi = "Letakkan judul mata kuliah sebelum informasi sekunder",
-        caraMemeriksa = "Minta teman menemukan mata kuliah yang disebut namanya"
+        keputusanAntarmuka = "Letakkan judul mata kuliah sebelum informasi sekunder",
+        caraVerifikasi = "Minta teman menemukan mata kuliah yang disebut namanya"
     ),
     RequirementUi(
         kebutuhan = "Memahami apa yang terjadi setelah mengetuk",
-        keputusanUi = "Gunakan aksi eksplisit \u201cView details\u201d",
-        caraMemeriksa = "Tanyakan apa yang teman harapkan sebelum ia mengetuk"
+        keputusanAntarmuka = "Gunakan aksi eksplisit \u201cView details\u201d",
+        caraVerifikasi = "Tanyakan apa yang teman harapkan sebelum ia mengetuk"
     ),
     RequirementUi(
         kebutuhan = "Membaca dengan nyaman",
-        keputusanUi = "Dukung pembesaran teks dan kontras yang jelas",
-        caraMemeriksa = "Perbesar ukuran font sistem lalu periksa layar"
+        keputusanAntarmuka = "Dukung pembesaran teks dan kontras yang jelas",
+        caraVerifikasi = "Perbesar ukuran font sistem lalu periksa layar"
     ),
     RequirementUi(
         kebutuhan = "Tetap melanjutkan tugas saat ukuran jendela berubah",
-        keputusanUi = "Simpan state mata kuliah terpilih di atas cabang layout",
-        caraMemeriksa = "Pilih mata kuliah, ubah ukuran jendela, lalu periksa pilihannya"
+        keputusanAntarmuka = "Simpan state mata kuliah terpilih di atas cabang layout",
+        caraVerifikasi = "Pilih mata kuliah, ubah ukuran jendela, lalu periksa pilihannya"
     )
 )
 
 /** Requirement hanya berguna bila setiap baris menyebut cara memeriksanya. */
 fun semuaRequirementDapatDiperiksa(daftar: List<RequirementUi>): Boolean =
     daftar.isNotEmpty() && daftar.all {
-        it.kebutuhan.isNotBlank() && it.keputusanUi.isNotBlank() && it.caraMemeriksa.isNotBlank()
+        it.kebutuhan.isNotBlank() && it.keputusanAntarmuka.isNotBlank() && it.caraVerifikasi.isNotBlank()
     }
 
 /** Requirement yang menyangkut perubahan ukuran jendela (baris terakhir Tabel 2). */

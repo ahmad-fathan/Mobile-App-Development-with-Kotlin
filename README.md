@@ -19,14 +19,14 @@ Source code contoh dan latihan untuk mata kuliah **Pengembangan Aplikasi Bergera
 | 12 | MVVM and ViewModel in Jetpack Compose | Proyek Android Studio |
 | 13 | UI State, StateFlow, and Unidirectional Data Flow | Proyek Android Studio |
 | 15 | Navigation with Jetpack Compose | Proyek Android Studio |
-| 15s | Navigation with Jetpack Compose — versi sederhana | Proyek Android Studio |
+| 15b | Navigation with Jetpack Compose — versi sederhana | Proyek Android Studio |
 | 16 | Aplikasi Multi-Screen dan Pola Navigasi | Proyek Android Studio |
 | 17 | Kotlin Coroutines and Asynchronous Programming | Proyek Android Studio |
 | 18 | REST APIs, JSON, and Retrofit | Proyek Android Studio |
 | 19 | Repository Pattern and Data Layer | Proyek Android Studio |
 | 20 | Local Storage with Room | Proyek Android Studio |
 
-Setiap modul berada di folder `modul-<nomor>-<judul>/` dan berdiri sendiri. Akhiran `s` menandai versi ringkas dari modul bernomor sama.
+Setiap modul berada di folder `modul-<nomor>-<judul>/` dan berdiri sendiri. Akhiran `b` menandai versi ringkas dari modul bernomor sama.
 
 ## Menjalankan
 
@@ -49,7 +49,7 @@ Modul 09 ke atas menyertakan `verifikasi.kt` yang bisa dijalankan tanpa emulator
 
 ```bash
 ./run.sh 12 perilaku
-./run.sh 15s perilaku     # modul 15 versi sederhana
+./run.sh 15b perilaku    # modul 15 versi sederhana
 ./run.sh 16 perilaku
 ./run.sh 17 perilaku      # coroutine: 28 pemeriksaan
 ./run.sh 18 perilaku      # REST/JSON/Retrofit: 42 pemeriksaan

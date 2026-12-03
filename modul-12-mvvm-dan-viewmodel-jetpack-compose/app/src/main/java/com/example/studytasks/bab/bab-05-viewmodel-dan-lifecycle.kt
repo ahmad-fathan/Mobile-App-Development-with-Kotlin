@@ -11,9 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.studytasks.JudulBab
-import com.example.studytasks.NasibViewModel
+import com.example.studytasks.StatusViewModel
 import com.example.studytasks.Tabel
-import com.example.studytasks.peristiwaViewModelTasks
+import com.example.studytasks.siklusViewModelTasks
 import com.example.studytasks.tigaLifecycleTasks
 import com.example.studytasks.viewModelBertahanSaat
 
@@ -62,15 +62,15 @@ fun ViewModelDanLifecycleScreen(modifier: Modifier = Modifier) {
         )
         Tabel(
             "Tabel 5. Dampak berbagai peristiwa terhadap ViewModel",
-            peristiwaViewModelTasks.map { it.peristiwa to it.dampak }
+            siklusViewModelTasks.map { it.peristiwa to it.dampak }
         )
         Tabel(
             "Ringkasan yang diuji oleh verifikasi.kt",
-            peristiwaViewModelTasks.map { baris ->
-                baris.peristiwa to when (baris.nasib) {
-                    NasibViewModel.TETAP -> "ViewModel TETAP (instance sama)"
-                    NasibViewModel.HILANG -> "ViewModel HILANG; dibuat ulang saat pengguna kembali"
-                    NasibViewModel.DIBERSIHKAN -> "ViewModel DIBERSIHKAN; onCleared() dipanggil"
+            siklusViewModelTasks.map { baris ->
+                baris.peristiwa to when (baris.status) {
+                    StatusViewModel.TETAP -> "ViewModel TETAP (instance sama)"
+                    StatusViewModel.HILANG -> "ViewModel HILANG; dibuat ulang saat pengguna kembali"
+                    StatusViewModel.DIBERSIHKAN -> "ViewModel DIBERSIHKAN; onCleared() dipanggil"
                 }
             }
         )

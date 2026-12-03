@@ -12,7 +12,7 @@
 #   ./run.sh 12 perilaku     # periksa aturan data layer + MVVM modul 12
 #   ./run.sh 13 perilaku     # periksa aturan UI state + StateFlow + UDF modul 13
 #   ./run.sh 15 perilaku     # periksa aturan navigation + back stack modul 15
-#   ./run.sh 15s perilaku    # modul 15 versi sederhana (folder *-sederhana)
+#   ./run.sh 15b perilaku    # modul 15 versi sederhana (folder modul-15b-*)
 #   ./run.sh 16 perilaku     # periksa aturan multi-screen + back stack modul 16
 #   ./run.sh 17 perilaku     # periksa aturan coroutine (sekuensial vs konkuren) modul 17
 #   ./run.sh 18 perilaku     # periksa aturan REST API, JSON, dan Retrofit modul 18
@@ -27,19 +27,14 @@ MODUL="${1:-02}"
 PERINTAH="${2:-}"
 
 # --- cari folder modul ------------------------------------------------------
-# Suffix "s" = versi sederhana dari modul bernomor sama (mis. 15s ->
-# modul-15-*-sederhana). Tanpa suffix, pola lama tetap dipakai sehingga
-# `./run.sh 15` selalu menunjuk modul versi lengkap.
-FOLDER=""
-for kandidat in modul-"${MODUL%s}"-*; do
-    if [ -d "$kandidat" ]; then
-        case "$MODUL" in
-            *s) case "$kandidat" in *-sederhana) FOLDER="$kandidat" ;; esac ;;
-            *) case "$kandidat" in *-sederhana) ;; *) FOLDER="$kandidat" ;; esac ;;
-        esac
-        [ -n "$FOLDER" ] && break
-    fi
-done
+# Nomor modul = nomor di depan nama folder. Dua modul boleh berbagi nomor
+# (mis. modul-15-* dan modul-15b-* -> `./run.sh 15` = versi lengkap,
+# `./run.sh 15b` = versi sederhana), jadi kandidat dicocokkan persis.
+FOLDER="$(for kandidat in modul-"$MODUL"-* modul-"$MODUL"?-*; do
+    [ -d "$kandidat" ] || continue
+    nomor="${kandidat#modul-}"; nomor="${nomor%%-*}"
+    [ "$nomor" = "$MODUL" ] && { echo "$kandidat"; break; }
+done || true)"
 
 if [ -z "$FOLDER" ]; then
     echo "Folder modul-$MODUL-* tidak ditemukan di $(pwd)."
