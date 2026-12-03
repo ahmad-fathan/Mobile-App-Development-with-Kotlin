@@ -23,6 +23,12 @@
 
 set -e
 
+# Gradle (modul Android) butuh Java. Pakai JBR bawaan Android Studio bila JAVA_HOME kosong.
+JBR_AS="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+if [ -z "${JAVA_HOME:-}" ] && [ -x "$JBR_AS/bin/java" ]; then
+    export JAVA_HOME="$JBR_AS"
+fi
+
 MODUL="${1:-02}"
 PERINTAH="${2:-}"
 
