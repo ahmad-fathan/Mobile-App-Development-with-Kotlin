@@ -26,6 +26,7 @@ Source code contoh dan latihan untuk mata kuliah **Pengembangan Aplikasi Bergera
 | 19 | Repository Pattern and Data Layer | Proyek Android Studio |
 | 20 | Local Storage with Room | Proyek Android Studio |
 | 21 | DataStore and Offline-First Concepts | Proyek Android Studio |
+| 22 | Device Features: Permission, Media, and Location | Proyek Android Studio |
 
 Setiap modul berada di folder `modul-<nomor>-<judul>/` dan berdiri sendiri. Akhiran `b` menandai versi ringkas dari modul bernomor sama.
 
